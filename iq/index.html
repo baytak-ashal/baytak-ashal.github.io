@@ -126,6 +126,13 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 </form></div></dialog>
 
 <script>
+var ORDER_API="https://script.google.com/macros/s/AKfycbyz7F6cphVH43HGlnrKLtegfEFuM8camIFXELUDVeKqhanrZwY8sL_EMN_CY6nvk6-zxQ/exec";
+function sendOrder(o){try{o.page=location.pathname;o.ts=new Date().toISOString();
+ var body=JSON.stringify(o);
+ if(navigator.sendBeacon){var ok=navigator.sendBeacon(ORDER_API,new Blob([body],{type:"text/plain;charset=utf-8"}));if(ok)return}
+ fetch(ORDER_API,{method:"POST",mode:"no-cors",headers:{"Content-Type":"text/plain;charset=utf-8"},body:body,keepalive:true}).catch(function(){})}catch(e){}}
+</script>
+<script>
 const products=[
 {id:1,cat:'care',catName:'العناية الشخصية',icon:'✨',cls:'v5',name:'سبراي حبوب الظهر',desc:'عناية عملية لبشرة الظهر لروتين يومي أسهل في البيت.',price:19500},
 {id:2,cat:'women',catName:'البنات',icon:'💖',cls:'v5',name:'ماسك تحت العين',desc:'عناية لطيفة لمنطقة تحت العين لروتين مريح في البيت.',price:29000},
@@ -176,6 +183,7 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const{n,s}=total
  const msg=['طلب جديد من موقع بيتك أسهل — العراق','',...lines,`إجمالي المنتجات: ${s.toLocaleString('en-US')} دينار + شحن 7,000 دينار = ${(s+7000).toLocaleString('en-US')} دينار`,'الدفع عند الاستلام','',
  `الاسم: ${name.value.trim()}`,`الموبايل: ${phone.value.trim()}`,`المدينة: ${gov.value}`,`العنوان: ${address.value.trim()}`,
  notes.value.trim()?`ملاحظات: ${notes.value.trim()}`:''].filter(Boolean).join('\n');
+ sendOrder({country:'IQ',items:lines.join(' | '),total:(s+7000)+' دينار',name:name.value.trim(),phone:phone.value.trim(),city:gov.value,address:address.value.trim(),notes:notes.value.trim()});
  window.open('https://wa.me/201008781263?text='+encodeURIComponent(msg),'_blank')};
 </script>
 <script>
