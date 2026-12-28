@@ -62,6 +62,14 @@ label{display:block;font-weight:800;margin:13px 0 6px}input,select,textarea{widt
 @media(max-width:600px){.hero{padding-top:36px}.visual{height:165px}.cartbar{font-size:14px}}
 .visual{padding:0;overflow:hidden;cursor:pointer;position:relative}.visual img{width:100%;height:100%;object-fit:cover;display:block}.watch{position:absolute;bottom:8px;inset-inline-start:8px;background:rgba(18,51,46,.78);color:#fff;border:0;border-radius:999px;padding:4px 9px;font-family:inherit;font-size:11px;line-height:1.35;font-weight:700;letter-spacing:0;cursor:pointer;opacity:.92}.watch:hover{background:rgba(18,51,46,.95);opacity:1}.watch.soon{background:rgba(100,116,139,.72);color:#fff}.watch.soon:hover{background:rgba(100,116,139,.92)}
 #productModal .media{width:100%;max-height:52vh;object-fit:cover;border-radius:18px;background:#000}#productModal video.media{aspect-ratio:9/12;object-fit:contain}
+
+@media(max-width:600px){
+  .tg-float,.wa-float{width:46px;height:46px;padding:0;justify-content:center;border-radius:50%;box-shadow:0 8px 20px rgba(0,0,0,.22)}
+  .tg-float span,.wa-float span{display:none}
+  .wa-float{bottom:88px;left:12px}
+  .tg-float{bottom:142px;left:12px}
+  #baytak-install{display:none!important}
+}
 </style>
 </head>
 <body>
@@ -201,7 +209,7 @@ document.getElementById('form').onsubmit=e=>{e.preventDefault();const{n,s}=total
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
 var deferredInstall=null;
-var installBtn=document.createElement('button');
+var installBtn=document.createElement('button');installBtn.id='baytak-install';
 installBtn.type='button';installBtn.textContent='\u2B07 \u062B\u0628\u0651\u062A \u0627\u0644\u062A\u0637\u0628\u064A\u0642';
 installBtn.setAttribute('aria-label','Install Baytak Ashal app');
 installBtn.style.cssText='position:fixed;bottom:84px;right:16px;z-index:45;display:none;background:#0d6e5f;color:#fff;border:0;border-radius:999px;padding:13px 20px;font:inherit;font-weight:900;font-size:16px;box-shadow:0 12px 28px rgba(13,110,95,.4);cursor:pointer';
